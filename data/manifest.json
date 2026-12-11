@@ -1,0 +1,82 @@
+{
+  "type": "synthetic",
+  "seed": 42,
+  "windows": 15000,
+  "samples_per_window": 100,
+  "sample_rate_hz": 50,
+  "raw_samples": 1500000,
+  "channels": [
+    "upper_acc_x",
+    "upper_acc_y",
+    "upper_acc_z",
+    "upper_gyro_x",
+    "upper_gyro_y",
+    "upper_gyro_z",
+    "middle_acc_x",
+    "middle_acc_y",
+    "middle_acc_z",
+    "middle_gyro_x",
+    "middle_gyro_y",
+    "middle_gyro_z",
+    "lower_acc_x",
+    "lower_acc_y",
+    "lower_acc_z",
+    "lower_gyro_x",
+    "lower_gyro_y",
+    "lower_gyro_z"
+  ],
+  "profile_names": [
+    "Lumbar disc disorders",
+    "Spinal curvature disorders",
+    "Degenerative spinal disorders",
+    "Spinal injury and recovery",
+    "Healthy individual"
+  ],
+  "class_names": [
+    "Neutral posture",
+    "Forward flexion",
+    "Backward extension",
+    "Lateral flexion",
+    "Axial rotation",
+    "Sustained non-neutral posture"
+  ],
+  "windows_per_profile_per_class": 500,
+  "session_count": 100,
+  "split_sessions": {
+    "train": 70,
+    "validation": 15,
+    "test": 15
+  },
+  "split_windows": {
+    "train": 10500,
+    "validation": 2250,
+    "test": 2250
+  },
+  "profile_is_not_a_model_feature": true,
+  "live_training_data_used": false,
+  "limitations": [
+    "No clinical labels or patient recordings. Profiles do not alter synthetic kinematics.",
+    "Class 5 has a separate underlying movement label; it is a temporal state.",
+    "Axial rotation is dynamic short-window angular motion. Held yaw is not observable from gravity.",
+    "Mounting assumes consistent anatomical axes with simulated mounting errors up to 8 degrees.",
+    "Raw acceleration is in g; gyro is in degrees/second. Timestamps are simulated."
+  ],
+  "files": {
+    "features.npz": {
+      "bytes": 1486450,
+      "sha256": "d4dc31fecc423d0162406874dbbeef84eff76577205c71336d03cc7f6d18f2c4"
+    },
+    "raw_channels.csv.gz": {
+      "bytes": 127858422,
+      "sha256": "d741fb5ee020f4ad03d982daa09150703ee130e94bdc1caa3d0da1cd3dd6ecc9"
+    },
+    "synthetic_imu_windows.npz": {
+      "bytes": 105228027,
+      "sha256": "02e1d02fb2a4d6e6b6ec3c7f3dfb016cf8ac46cca8a541c4a484daa9c98dd9e5"
+    },
+    "windows.csv": {
+      "bytes": 5949942,
+      "sha256": "88e2d0ada42308165161d85a00f70ee9ec429bc3ec55b108edade6a984188600"
+    }
+  }
+}

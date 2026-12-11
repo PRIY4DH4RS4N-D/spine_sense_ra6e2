@@ -1,0 +1,695 @@
+{
+  "Decision Tree": {
+    "partitions": {
+      "train": {
+        "windows": 10500,
+        "accuracy": 0.9998095238095238,
+        "macro_f1": 0.9997996644194668,
+        "confusion_matrix": [
+          [
+            1750,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2325,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2425,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2250,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            1748
+          ]
+        ],
+        "classification_report": {
+          "Neutral posture": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1750.0
+          },
+          "Forward flexion": {
+            "precision": 0.9991405242801891,
+            "recall": 1.0,
+            "f1-score": 0.9995700773860705,
+            "support": 2325.0
+          },
+          "Backward extension": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2425.0
+          },
+          "Lateral flexion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2250.0
+          },
+          "Axial rotation": {
+            "precision": 1.0,
+            "recall": 0.9988571428571429,
+            "f1-score": 0.9994282447112636,
+            "support": 1750.0
+          },
+          "accuracy": 0.9998095238095238,
+          "macro avg": {
+            "precision": 0.9998281048560379,
+            "recall": 0.9997714285714286,
+            "f1-score": 0.9997996644194668,
+            "support": 10500.0
+          },
+          "weighted avg": {
+            "precision": 0.9998096875191848,
+            "recall": 0.9998095238095238,
+            "f1-score": 0.99980951030165,
+            "support": 10500.0
+          }
+        }
+      },
+      "validation": {
+        "windows": 2250,
+        "accuracy": 0.9991111111111111,
+        "macro_f1": 0.9989333257480941,
+        "confusion_matrix": [
+          [
+            375,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            550,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            425,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            525,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            373
+          ]
+        ],
+        "classification_report": {
+          "Neutral posture": {
+            "precision": 0.9946949602122016,
+            "recall": 1.0,
+            "f1-score": 0.9973404255319149,
+            "support": 375.0
+          },
+          "Forward flexion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 550.0
+          },
+          "Backward extension": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 425.0
+          },
+          "Lateral flexion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 525.0
+          },
+          "Axial rotation": {
+            "precision": 1.0,
+            "recall": 0.9946666666666667,
+            "f1-score": 0.9973262032085561,
+            "support": 375.0
+          },
+          "accuracy": 0.9991111111111111,
+          "macro avg": {
+            "precision": 0.9989389920424404,
+            "recall": 0.9989333333333332,
+            "f1-score": 0.9989333257480941,
+            "support": 2250.0
+          },
+          "weighted avg": {
+            "precision": 0.9991158267020336,
+            "recall": 0.9991111111111111,
+            "f1-score": 0.9991111047900785,
+            "support": 2250.0
+          }
+        }
+      },
+      "test": {
+        "windows": 2250,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "confusion_matrix": [
+          [
+            375,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            475,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            475,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            550,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            375
+          ]
+        ],
+        "classification_report": {
+          "Neutral posture": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 375.0
+          },
+          "Forward flexion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 475.0
+          },
+          "Backward extension": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 475.0
+          },
+          "Lateral flexion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 550.0
+          },
+          "Axial rotation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 375.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2250.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2250.0
+          }
+        }
+      }
+    },
+    "host_batch_prediction_us_per_window_median": 1.3515000000000001
+  },
+  "Random Forest": {
+    "partitions": {
+      "train": {
+        "windows": 10500,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "confusion_matrix": [
+          [
+            1750,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2325,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2425,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2250,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1750
+          ]
+        ],
+        "classification_report": {
+          "Neutral posture": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1750.0
+          },
+          "Forward flexion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2325.0
+          },
+          "Backward extension": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2425.0
+          },
+          "Lateral flexion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2250.0
+          },
+          "Axial rotation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1750.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 10500.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 10500.0
+          }
+        }
+      },
+      "validation": {
+        "windows": 2250,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "confusion_matrix": [
+          [
+            375,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            550,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            425,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            525,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            375
+          ]
+        ],
+        "classification_report": {
+          "Neutral posture": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 375.0
+          },
+          "Forward flexion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 550.0
+          },
+          "Backward extension": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 425.0
+          },
+          "Lateral flexion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 525.0
+          },
+          "Axial rotation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 375.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2250.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2250.0
+          }
+        }
+      },
+      "test": {
+        "windows": 2250,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "confusion_matrix": [
+          [
+            375,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            475,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            475,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            550,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            375
+          ]
+        ],
+        "classification_report": {
+          "Neutral posture": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 375.0
+          },
+          "Forward flexion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 475.0
+          },
+          "Backward extension": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 475.0
+          },
+          "Lateral flexion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 550.0
+          },
+          "Axial rotation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 375.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2250.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2250.0
+          }
+        }
+      }
+    },
+    "host_batch_prediction_us_per_window_median": 271.76
+  },
+  "protocol": {
+    "dataset": "synthetic_imu_windows.npz",
+    "raw_windows": 15000,
+    "classes_trained": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "class_5": "temporal rule; never a disease or separately trained movement",
+    "features": [
+      "upper_flex_mean_deg",
+      "upper_forward_peak_deg",
+      "upper_extension_peak_deg",
+      "upper_lateral_peak_deg",
+      "upper_axial_rate_rms_dps",
+      "upper_transverse_rate_rms_dps",
+      "upper_acc_norm_std_g",
+      "upper_flex_std_deg",
+      "upper_lateral_std_deg",
+      "middle_flex_mean_deg",
+      "middle_forward_peak_deg",
+      "middle_extension_peak_deg",
+      "middle_lateral_peak_deg",
+      "middle_axial_rate_rms_dps",
+      "middle_transverse_rate_rms_dps",
+      "middle_acc_norm_std_g",
+      "middle_flex_std_deg",
+      "middle_lateral_std_deg",
+      "lower_flex_mean_deg",
+      "lower_forward_peak_deg",
+      "lower_extension_peak_deg",
+      "lower_lateral_peak_deg",
+      "lower_axial_rate_rms_dps",
+      "lower_transverse_rate_rms_dps",
+      "lower_acc_norm_std_g",
+      "lower_flex_std_deg",
+      "lower_lateral_std_deg"
+    ],
+    "session_groups_disjoint": true,
+    "groups": {
+      "train": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        27,
+        29,
+        30,
+        31,
+        34,
+        36,
+        37,
+        38,
+        41,
+        42,
+        43,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        52,
+        54,
+        55,
+        56,
+        58,
+        60,
+        61,
+        62,
+        63,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        73,
+        76,
+        77,
+        78,
+        80,
+        81,
+        82,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        94,
+        96,
+        97,
+        98
+      ],
+      "validation": [
+        0,
+        5,
+        15,
+        26,
+        32,
+        33,
+        40,
+        53,
+        57,
+        64,
+        72,
+        75,
+        92,
+        93,
+        95
+      ],
+      "test": [
+        10,
+        16,
+        17,
+        28,
+        35,
+        39,
+        44,
+        48,
+        59,
+        65,
+        74,
+        79,
+        83,
+        84,
+        99
+      ]
+    },
+    "profile_excluded": true,
+    "real_training_samples": 0,
+    "real_world_accuracy": "unmeasured",
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.1",
+    "model_hash": "cc2c3c8a5121c0878564126fa37bfb829f7f641f289f47bcb87510da576e1632",
+    "tree_nodes": 25,
+    "tree_depth": 6,
+    "selection": "depth and leaf size selected using validation macro-F1; test not used to select the model",
+    "parameter_trials": 8
+  }
+}

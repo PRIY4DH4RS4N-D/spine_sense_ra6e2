@@ -1,0 +1,12 @@
+Recorded firmware build
+text=46336 B
+data=568 B
+bss=22264 B
+Flash footprint (text+data)=46904 B
+Static and reserved RAM (data+bss)=22832 B
+FLASH=262144 B
+RAM=40960 B
+Stack reservation=4096 B
+Heap reservation=4096 B
+IMU window=7200 B
+Runtime stack/heap peak and power unmeasured.

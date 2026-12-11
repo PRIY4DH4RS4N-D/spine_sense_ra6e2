@@ -1,0 +1,38 @@
+{
+  "windows": 2250,
+  "source": "synthetic perturbations of held-out sessions only",
+  "not_used_for_model_selection": true,
+  "not_real_world_validation": true,
+  "probes": {
+    "extra_noise": {
+      "extra_acc_noise_g": 0.06,
+      "extra_gyro_noise_dps": 1.0,
+      "unmodelled_acc_offset_std_g": 0,
+      "models": {
+        "Decision Tree": {
+          "accuracy": 0.5057777777777778,
+          "macro_f1": 0.3788933840343992
+        },
+        "Random Forest": {
+          "accuracy": 0.7706666666666667,
+          "macro_f1": 0.672173108693807
+        }
+      }
+    },
+    "unmodelled_acceleration_and_offset": {
+      "extra_acc_noise_g": 0.18,
+      "extra_gyro_noise_dps": 2.0,
+      "unmodelled_acc_offset_std_g": 0.12,
+      "models": {
+        "Decision Tree": {
+          "accuracy": 0.3257777777777778,
+          "macro_f1": 0.21703693844435218
+        },
+        "Random Forest": {
+          "accuracy": 0.30177777777777776,
+          "macro_f1": 0.1702505646491433
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,97 @@
+SPINESENSE SG90 PHYSICAL ALERT - 8 DECEMBER 2026
+
+Existing V1 project, all three MPU connections unchanged.
+The DA16600 direct-radio recovery issue remains separate and unresolved.
+
+WIRING (POWER OFF FIRST)
+SG90 signal, normally orange/yellow -> board D6 / P113 / GTIOC2A.
+SG90 red -> external regulated supply appropriate to its label, nominal 5 V.
+SG90 brown/black -> external supply GND and board GND.
+Do not join the external positive supply to a GPIO or the board's 3V3 rail.
+D10/P301 is shared with PMOD1. This implementation uses D6 to avoid that conflict.
+The board needs its onboard J-Link USB connected to the PC for flashing and the
+current USB-to-laptop-to-Wi-Fi telemetry path.
+
+FIRST TEST
+Remove the horn entirely before first power-up/centering. Use only a normal
+positional SG90; continuous-rotation variants are unsupported. Keep it away
+from the body. The first center command can move a shaft from an unknown angle.
+In the phone app choose Coach > SG90 tactile alert, confirm the positional model
+and detached setup, then Run detached 10-second rhythm test. Check that the shaft makes
+a small excursion and returns. It must rock in small steps for up to 10 seconds, return, and stop. Stop and remove
+servo power if it behaves differently. Refit the mechanism with power OFF.
+
+IMPLEMENTED BEHAVIOR
+Disabled at boot; no automatic re-arm or saved physical-enable preference.
+GPT2 hardware PWM on D6 at nominal 50 Hz, separate from the I2C acquisition loop.
+Wide profile 5 (wider endpoints; off-body verification required):
+One burst: 200 ms neutral, approximately 9.6 s of 5 Hz rocking between
+1300 and 1700 us, then 200 ms neutral. Output is changed to GPIO LOW at
+10 seconds. Both detached tests and automatic bursts require a fresh host
+heartbeat. Automatic motion stops sooner when the configured alert clears.
+The user requested burst duration, not a change to alert-trigger timing.
+One cue per latched restriction-alert episode, with a 30 s cooldown.
+Enabling while an alert already exists waits until that alert clears and a new
+episode occurs; it does not immediately press the mechanism into the wearer.
+No universal movement threshold was added. Existing personalized restriction
+settings still decide whether there is an alert. All profile alerts start off.
+
+AUTOMATIC ALERTS
+After the detached test and a checked padded mechanism/travel limits, calibrate
+all three sensors and apply a configured monitoring plan. P1-P4 retain their
+clinician-settings confirmation requirement. In Coach confirm the positional
+model and mechanism check, then Enable configured physical alerts.
+Keep the controlling app/browser in the foreground. Its 500 ms heartbeat
+renews an approximately 2 s firmware lease. Reopening the app does not re-arm.
+Calibration, profile changes, invalid/stale sensors, a stopped main loop,
+lease expiry, or Stop servo output disarm the controller. A cleared alert
+stops the current burst while retaining the valid armed monitoring session. ESC also requests Stop.
+A GPT interrupt checks main-loop freshness; main-loop stalls greater than
+approximately 100 ms abort output on the next timer check.
+
+LIMITATIONS OF THE MECHANISM
+Use a rounded padded contact through a wearable fixture with mechanical travel
+limits. Do not scratch skin with a bare horn or put rigid pressure on the spine.
+Position commands and narrow pulse bounds do not limit contact force. There is
+no force sensor, servo-position feedback, certified torque limit or assessment
+of suitability for a patient. Contact comfort and safety are not validated.
+Stopping PWM is not a physical power cutoff. Keep the external supply removable
+or switched so the motor power can be disconnected. Hardware faults or disabled
+interrupts can defeat software watchdogs. This is a supervised prototype.
+
+BUILD AND FLASH
+cd /d <repository>
+.venv\Scripts\python.exe tools\build.py
+.venv\Scripts\python.exe tools\flash.py
+start_viewer.bat
+Close the viewer before flashing, keep servo power off during wiring/flashing,
+and leave the horn detached until the test. The firmware starts with output off.
+Update the single phone app with:
+.venv\Scripts\python.exe tools\build_android.py
+.venv\Scripts\python.exe tools\open_phone.py --install
+
+FIRMWARE AND HOST PROTOCOL
+V1SERVO,STOP; V1SERVO,ARM; V1SERVO,KEEP; V1SERVO,TEST; V1SERVO,CHECK.
+TEST is the Wide 5 Hz burst. CHECK is a separate off-body visible check: one
+second neutral, eight left-right cycles at 1 Hz between 1400/1600 us, one
+second neutral. It cannot start while armed. Neither is a contact-force test.
+SVP1 reports the actual board motion profile; arming requires the matching
+profile 5 (1300/1700 us, 5 Hz, 10 s max) to be freshly reported.
+SV1 reports controller state, commanded pulse, counts, timeout reason, PWM
+period/clock and compare register. SVM1 reports GPIO pad readback observations
+at timer interrupts. Neither proves shaft motion or measures contact force.
+The phone UI deliberately reports commands and does not label a shaft verified.
+Bench tests require explicit confirmation in the UI. Replay cannot operate the
+servo. One viewer owns the physical-alert heartbeat; disconnect requests Stop.
+
+BACKUP
+backup/pre_servo_20261208 contains the previous HEX, build manifest and APK.
+The earlier project folders were not changed.
+
+REFERENCES
+Renesas QC-BEKITPOC2Z Manual, Figure 2, D6=P113=GTIOC2A and D10 shared PMOD1:
+https://www.renesas.com/en/document/mat/qc-bekitpoc2z-manual?r=25556126
+TowerPro SG90 Analog manufacturer specifications (4.8 V, external adapter):
+https://towerpro.com.tw/product/sg90-analog/
+Renesas FSP 6.5.0 GPT driver, BSD-3-Clause, original notices retained:
+https://github.com/renesas/fsp/tree/v6.5.0/ra/fsp/src/r_gpt

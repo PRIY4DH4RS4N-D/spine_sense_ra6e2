@@ -1,0 +1,83 @@
+{
+  "source": "synthetic held-out sessions only",
+  "windows": 2250,
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "confusion_matrix": [
+    [
+      375,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      375,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      375,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      375,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      375,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      375
+    ]
+  ],
+  "causal_prelude": true,
+  "ground_truth_age_used_as_input": false,
+  "benchmark_settings": {
+    "profile": "P5",
+    "neutral_deg": 12,
+    "sustained_s": 10,
+    "clear_s": 1.2,
+    "medical_recommendation": false
+  },
+  "trigger_times_s": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+  ],
+  "scope": "Decision Tree + temporal rule; not independent six-class ML; real-world accuracy unmeasured"
+}

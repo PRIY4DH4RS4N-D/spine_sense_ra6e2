@@ -1,0 +1,37 @@
+|--- lower_axial_rate_rms_dps <= 7.35
+|   |--- upper_forward_peak_deg <= 8.18
+|   |   |--- lower_lateral_peak_deg <= 7.47
+|   |   |   |--- lower_extension_peak_deg <= 6.03
+|   |   |   |   |--- upper_transverse_rate_rms_dps <= 3.68
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- upper_transverse_rate_rms_dps >  3.68
+|   |   |   |   |   |--- upper_flex_std_deg <= 1.60
+|   |   |   |   |   |   |--- class: 3
+|   |   |   |   |   |--- upper_flex_std_deg >  1.60
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |--- lower_extension_peak_deg >  6.03
+|   |   |   |   |--- class: 2
+|   |   |--- lower_lateral_peak_deg >  7.47
+|   |   |   |--- lower_flex_mean_deg <= -8.80
+|   |   |   |   |--- class: 2
+|   |   |   |--- lower_flex_mean_deg >  -8.80
+|   |   |   |   |--- upper_flex_std_deg <= 0.13
+|   |   |   |   |   |--- class: 3
+|   |   |   |   |--- upper_flex_std_deg >  0.13
+|   |   |   |   |   |--- class: 3
+|   |--- upper_forward_peak_deg >  8.18
+|   |   |--- lower_lateral_std_deg <= 6.22
+|   |   |   |--- upper_forward_peak_deg <= 8.54
+|   |   |   |   |--- class: 1
+|   |   |   |--- upper_forward_peak_deg >  8.54
+|   |   |   |   |--- class: 1
+|   |   |--- lower_lateral_std_deg >  6.22
+|   |   |   |--- middle_transverse_rate_rms_dps <= 32.68
+|   |   |   |   |--- class: 3
+|   |   |   |--- middle_transverse_rate_rms_dps >  32.68
+|   |   |   |   |--- class: 3
+|--- lower_axial_rate_rms_dps >  7.35
+|   |--- middle_flex_std_deg <= 1.19
+|   |   |--- class: 4
+|   |--- middle_flex_std_deg >  1.19
+|   |   |--- class: 1

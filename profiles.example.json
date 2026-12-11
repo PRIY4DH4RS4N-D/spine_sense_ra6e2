@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "active_profile": "P5",
+  "profiles": {
+    "P1": {
+      "name": "Lumbar disc disorders",
+      "configured": false,
+      "clinician_confirmed": false,
+      "neutral_deg": 12,
+      "sustained_s": 10,
+      "clear_s": 1.2,
+      "sensor_mask": 7,
+      "restrictions": {}
+    },
+    "P2": {
+      "name": "Spinal curvature disorders",
+      "configured": false,
+      "clinician_confirmed": false,
+      "neutral_deg": 12,
+      "sustained_s": 10,
+      "clear_s": 1.2,
+      "sensor_mask": 7,
+      "restrictions": {}
+    },
+    "P3": {
+      "name": "Degenerative spinal disorders",
+      "configured": false,
+      "clinician_confirmed": false,
+      "neutral_deg": 12,
+      "sustained_s": 10,
+      "clear_s": 1.2,
+      "sensor_mask": 7,
+      "restrictions": {}
+    },
+    "P4": {
+      "name": "Spinal injury and recovery",
+      "configured": false,
+      "clinician_confirmed": false,
+      "neutral_deg": 12,
+      "sustained_s": 10,
+      "clear_s": 1.2,
+      "sensor_mask": 7,
+      "restrictions": {}
+    },
+    "P5": {
+      "name": "Healthy individual",
+      "configured": false,
+      "clinician_confirmed": false,
+      "neutral_deg": 12,
+      "sustained_s": 10,
+      "clear_s": 1.2,
+      "sensor_mask": 7,
+      "restrictions": {}
+    }
+  },
+  "notice": "All alerts initially disabled. Numerical values are engineering form examples, not recommended limits. P1-P4 require user confirmation that restrictions were provided by the patient's clinician. Profile IDs are never disease predictions."
+}

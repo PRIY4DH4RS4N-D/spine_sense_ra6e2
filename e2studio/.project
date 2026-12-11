@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<projectDescription>
+    <name>SpineSenseV1</name>
+    <comment>RA6E2 firmware and embedded movement classifier. Build with build_firmware.bat.</comment>
+    <projects/>
+    <buildSpec/>
+    <natures>
+        <nature>org.eclipse.cdt.core.cnature</nature>
+    </natures>
+    <linkedResources>
+        <link><name>Firmware source</name><type>2</type><locationURI>PARENT-1-PROJECT_LOC/firmware/src</locationURI></link>
+        <link><name>Embedded ML</name><type>2</type><locationURI>PARENT-1-PROJECT_LOC/embedded</locationURI></link>
+        <link><name>Board configuration</name><type>2</type><locationURI>PARENT-1-PROJECT_LOC/firmware/ra_gen</locationURI></link>
+        <link><name>Build output</name><type>2</type><locationURI>PARENT-1-PROJECT_LOC/firmware/build</locationURI></link>
+        <link><name>Pin diagram.png</name><type>1</type><locationURI>PARENT-1-PROJECT_LOC/docs/wiring/SpineSense_V1_Pin_Diagram.png</locationURI></link>
+    </linkedResources>
+</projectDescription>

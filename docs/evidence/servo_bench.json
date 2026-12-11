@@ -1,0 +1,32 @@
+{
+  "automatic_trigger_seen": true,
+  "onset": {
+    "host_s": 39.328,
+    "board_ms": 74651,
+    "timer_s": 10.172,
+    "alert": true,
+    "armed": true,
+    "phase": 1,
+    "pulse_us": 1500,
+    "cues": 1,
+    "changes": 0,
+    "stop_reason": 0,
+    "relay_on": false,
+    "relay_armed": false
+  },
+  "relay_stayed_off": true,
+  "initial_counters": {
+    "cues": 0,
+    "changes": 0,
+    "high_edges": 0
+  },
+  "last_counters": {
+    "cues": 1,
+    "changes": 96,
+    "high_edges": 500
+  },
+  "shaft_motion_verified": true,
+  "raw_training_samples_saved": false,
+  "control": "Bounded, user-confirmed off-body PC heartbeat; stopped on exit",
+  "user_confirmation": "Yes - moved after 10 seconds and stopped"
+}

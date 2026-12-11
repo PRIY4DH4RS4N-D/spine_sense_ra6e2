@@ -1,0 +1,67 @@
+SpineSense V1 synthetic dataset card
+
+Purpose
+Demonstrate a complete offline movement-classification and temporal-alert
+engineering pipeline. This dataset contains no patients, no real recordings,
+no public clinical data, no sitting labels and no disease targets.
+
+Inventory
+15,000 labelled windows, each 100 samples at a nominal 50 Hz (2 seconds).
+5 profile IDs x 6 states x 500 windows per pair. Each profile has 20 simulated
+sessions; every session has 25 windows per state. There are 100 session groups.
+18 channels: upper, middle, lower; accel x/y/z in g and gyro x/y/z in deg/s.
+1,500,000 labelled raw sample rows. An additional 600 unlabelled samples per
+session provide causal history before sustained holds: 60,000 prelude samples.
+These preludes are stored separately in the NPZ, not in raw_channels.csv.gz.
+Timestamps are simulated epoch seconds, not actual acquisition dates.
+
+Files
+data/synthetic_imu_windows.npz: complete float32 sample arrays, synthetic
+calibration references, prelude, session/profile/class/split metadata.
+data/raw_channels.csv.gz: requested timestamp/profile_id/class_id and all 18
+raw channels, plus window/session/sample IDs. Class 5 is a window-end temporal
+label; individual rows are not independent supervised examples.
+data/windows.csv: window metadata and channel means. Means alone are NOT the
+training input. The trainer extracts 27 features from full 100-sample windows.
+data/features.npz: 27 float32 model inputs per window and labels/splits.
+data/manifest.json: generation parameters, hashes and file sizes.
+
+Labels
+class_id: 0 neutral; 1 forward flexion; 2 backward extension; 3 lateral flexion;
+4 transient axial rotation; 5 sustained non-neutral posture.
+movement_class_id: underlying physical movement 0-4. Class-5 holds retain
+forward/backward/lateral labels for learning; their temporal state is evaluated
+by a separate causal rule. Static held axial rotation is not simulated as a
+detectable absolute yaw orientation.
+profile_id: manually assigned configuration metadata, NOT disease ground truth.
+Profile/session/timestamp/class5 duration metadata are excluded from features.
+
+Generation
+Seed 42; session assignment seed 170+profile. Per-session mounting rotations
+within +/-8 degrees per axis, gyro biases up to +/-5 deg/s, acceleration bias,
+and stochastic measurement noise. Acceleration uses an analytical gravity
+vector, gyro uses the derivative of the simulated Euler trajectory. Movement
+cycles use 1.7 s sin-squared excursions and 0.3 s near neutral. Sustained states
+are 22-34 degree forward, backward or lateral holds with 12 s causal history.
+Calibration reference samples and noise are also synthetic.
+
+Preprocessing and split
+Calibration-reference rotation aligns measured gravity to +Y; gyro offsets are
+subtracted. Each region supplies mean flexion, forward/extension/lateral peaks,
+axial/transverse angular-speed RMS, acceleration-norm standard deviation and
+flexion/lateral standard deviations. Total: 27 features. Gyro axial speed is the
+projection onto measured gravity; it is not absolute yaw.
+Whole sessions split 70/15/15, stratified by the five profile IDs. Window counts
+10,500/2,250/2,250. No session appears in multiple partitions. Synthetic
+calibration is session context, not information inferred from test labels.
+DT tuning uses validation sessions only; RF is a comparison with fixed settings.
+
+Known limits
+The generator has simple separable single-motion trajectories. It omits soft
+tissue motion, attachment slip, complex compound movements, realistic linear
+acceleration, temperature dependence, many sensor failure modes and biological
+variation. High synthetic accuracy is expected and is not evidence of clinical
+validity, disease recognition or real-world subject generalization. The same
+generator family creates all partitions. Real-world accuracy remains unmeasured.
+Training does not open J-Link, serial, network telemetry or Android connections.
+Operational calibration and stream health checks never fit model parameters.
