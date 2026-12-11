@@ -1,0 +1,43 @@
+{
+  "synthetic_windows": 15000,
+  "exported_tree_predictions_equal": 15000,
+  "tree_parity_fraction": 1.0,
+  "C_features_to_C_tree_predictions_equal": 15000,
+  "feature_absolute_error_max": 0.004965633153915405,
+  "feature_error_by_name": {
+    "upper_flex_mean_deg": 2.288818359375e-05,
+    "upper_forward_peak_deg": 7.62939453125e-06,
+    "upper_extension_peak_deg": 7.62939453125e-06,
+    "upper_lateral_peak_deg": 7.62939453125e-06,
+    "upper_axial_rate_rms_dps": 7.62939453125e-06,
+    "upper_transverse_rate_rms_dps": 0.0001316666603088379,
+    "upper_acc_norm_std_g": 0.00024899072013795376,
+    "upper_flex_std_deg": 0.0027446448802948,
+    "upper_lateral_std_deg": 0.003164947032928467,
+    "middle_flex_mean_deg": 1.71661376953125e-05,
+    "middle_forward_peak_deg": 7.62939453125e-06,
+    "middle_extension_peak_deg": 7.62939453125e-06,
+    "middle_lateral_peak_deg": 7.62939453125e-06,
+    "middle_axial_rate_rms_dps": 7.62939453125e-06,
+    "middle_transverse_rate_rms_dps": 0.00021475553512573242,
+    "middle_acc_norm_std_g": 0.0002189867664128542,
+    "middle_flex_std_deg": 0.0028563588857650757,
+    "middle_lateral_std_deg": 0.003028556704521179,
+    "lower_flex_mean_deg": 1.9073486328125e-05,
+    "lower_forward_peak_deg": 7.62939453125e-06,
+    "lower_extension_peak_deg": 7.62939453125e-06,
+    "lower_lateral_peak_deg": 7.62939453125e-06,
+    "lower_axial_rate_rms_dps": 7.62939453125e-06,
+    "lower_transverse_rate_rms_dps": 0.0001862943172454834,
+    "lower_acc_norm_std_g": 0.00023127207532525063,
+    "lower_flex_std_deg": 0.004965633153915405,
+    "lower_lateral_std_deg": 0.0029254406690597534
+  },
+  "compiler": "gcc.exe (MinGW.org GCC-6.3.0-1) 6.3.0",
+  "target": "native Windows x86 offline parity; not a measured RA6E2 inference latency",
+  "passed": true,
+  "source_sha256": {
+    "embedded\\spine_core.c": "dfc62d312a04b8367b48084b1d2b39fd793c9e326a09eb66ec5b6da8a451fa43",
+    "embedded\\spine_model.h": "72c9953f1132bea0afc30ad5296e440b4aee64f86bf19aa82f3ddfd2de73106a"
+  }
+}

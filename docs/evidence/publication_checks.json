@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-11",
+  "scope": "Publication checkout, software checks only",
+  "software_tests": {
+    "passed": 62,
+    "failed": 0
+  },
+  "native_C_parity": {
+    "windows": 15000,
+    "tree_labels_matched": 15000,
+    "C_features_and_tree_labels_matched": 15000
+  },
+  "firmware_build": {
+    "status": "passed",
+    "text_bytes": 46352,
+    "data_bytes": 568,
+    "bss_bytes": 22264,
+    "flash_footprint_bytes": 46920,
+    "static_reserved_RAM_bytes": 22832,
+    "hex_sha256": "c793ab91bcd3c7c5aa496bacb923b0c2db18e47df4e288669dede7856191427d",
+    "compiler": "arm-none-eabi-gcc.exe (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+  },
+  "hardware_reflashed": false,
+  "credentials_and_private_markers_scan": "passed for tracked publication files",
+  "raw_dataset_archives": "excluded, generator included",
+  "android_APK_build_on_publication_checkout": "unverified, standard JAVA_HOME and ANDROID_SDK_ROOT required"
+}

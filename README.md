@@ -93,6 +93,10 @@ Both models achieved accuracy 1.0 and macro-F1 1.0 on 2,250 clean held-out synth
 
 Large raw archives are generated locally. Private profiles, calibration, Wi-Fi credentials, signing keys and device logs remain local. Firmware and APK binaries are built from source.
 
+## Release checks
+
+The publication checkout passed **62 software tests**, native C label parity on **15,000 / 15,000 synthetic windows**, Python/XML parsing and the RA6E2 firmware build. Placeholder network configuration gives a 46,920 B flash build. Android build instructions use standard SDK environment variables and need validation on a fresh SDK installation. [Check record](docs/evidence/publication_checks.json)
+
 ## Attribution
 
 Based on the earlier [Senthil7271/SPINESENSE project](https://github.com/Senthil7271/SPINESENSE), with Renesas FSP, CMSIS, SEGGER RTT and Three.js components. Retain included vendor notices. This publication adds no blanket license for third-party material. See [acknowledgments](THIRD_PARTY.md).

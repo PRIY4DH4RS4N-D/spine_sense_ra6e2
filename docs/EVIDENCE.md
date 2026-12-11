@@ -12,3 +12,7 @@ These records describe development bench observations from 10 December 2026. Fre
 The measured compute block occupies approximately 0.42% of the recorded inference interval. Total CPU load, runtime memory peaks, power and end-to-end latency remain unmeasured. DA16600 direct wireless, SmartConsole BLE telemetry and coin-motor physical operation remain unverified.
 
 README screenshots show earlier captured UI states. Anatomy and ML Lab gallery images use labelled synthetic replay. Private credentials, local calibration, patient settings, signing keys and device logs are excluded from publication.
+
+## Publication checkout checks
+
+On 11 December 2026 the publication checkout passed 62 tests and native C parity for all 15,000 windows. Its firmware build uses placeholder network configuration and produces 46,920 B flash and 22,832 B static/reserved RAM. The earlier benchmark build used local configuration and had a 46,904 B flash footprint. Publication source checks did not reflash hardware. Android build settings were generalized to JAVA_HOME and ANDROID_SDK_ROOT. A fresh Android build from this checkout remains unverified. See evidence/publication_checks.json and evidence/publication_c_parity.json.
